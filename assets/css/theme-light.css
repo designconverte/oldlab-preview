@@ -1,0 +1,60 @@
+/* ==========================================================================
+   OLD LAB: Tema CLARO (variante de teste da LP1)
+   Off-white como superfície dominante, cards brancos, texto ink.
+   Carregar DEPOIS de oldlab.css. Só usa cores da escala do Style Guide.
+   ========================================================================== */
+
+:root {
+  --bg: var(--ol-offwhite);              /* #EFEFEF */
+  --bg-alt: var(--ol-white);             /* seções alternadas */
+  --bg-elev: var(--ol-white);            /* cards */
+  --text: var(--ol-ink);
+  --text-muted: rgba(29, 29, 27, 0.78);
+  --text-subtle: rgba(29, 29, 27, 0.55);
+  --border: rgba(94, 108, 121, 0.22);
+  --border-strong: rgba(94, 108, 121, 0.45);
+  --focus: var(--ol-ink);
+}
+
+.site-header.is-scrolled {
+  background: rgba(239, 239, 239, 0.94);
+  border-bottom-color: var(--border);
+}
+
+/* Pattern LL cinza fica mais sutil no claro */
+.ll-pattern { opacity: 0.05; }
+.ll-pattern--corner { opacity: 0.08; }
+
+/* Logos de clientes: silhueta escura sobre fundo claro */
+.logo-strip img { filter: brightness(0); opacity: 0.5; }
+.logo-strip img:hover { opacity: 0.8; }
+
+/* ---- Formulário ---- */
+.field input, .field select {
+  background: var(--ol-white);
+  border-color: var(--ol-gray-light);
+}
+.field input::placeholder { color: var(--ol-gray-dark); opacity: 0.8; }
+.field select:invalid { color: var(--ol-gray-dark); }
+.field label { color: var(--ol-gray-dark); }
+.field .error-msg,
+[data-form-error] { color: var(--ol-red-press) !important; }
+.form-card { box-shadow: var(--shadow-float); }
+
+/* ---- Cards da esteira de cases ---- */
+/* bloco institucional navy-deep mantém texto claro sobre azul */
+.case-metric,
+.case-metric .small { color: rgba(255, 255, 255, 0.72); }
+.case-metric .metric__value { color: var(--ol-white); }
+.case-metric .metric__label { color: rgba(255, 255, 255, 0.72); }
+
+/* CTA final e rodapé seguem navy-deep institucional (texto já é claro) */
+.final-cta .lead { color: rgba(255, 255, 255, 0.78); }
+.final-cta .h2 { color: var(--ol-white); }
+
+/* Botão secundário legível no claro */
+.btn--secondary { border-color: var(--ol-gray-dark); }
+.btn--secondary:hover { border-color: var(--ol-red); color: var(--ol-ink); }
+
+/* FAQ: hover branco é herança do tema escuro: no claro vira vermelho */
+.faq-item__q:hover { color: var(--ol-red); }

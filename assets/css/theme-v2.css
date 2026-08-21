@@ -1,0 +1,69 @@
+/* ==========================================================================
+   OLD LAB: Tema V2 (Style Guide v2: base clara, sem preto)
+   Branco é o fundo padrão e o whitespace é elemento de projeto; off-white
+   separa seções; azul profundo #173B63 é TEXTO e base institucional;
+   vermelho é acento (máx ~10% da tela); cinza #9CABB8 só decorativo.
+   Carregar DEPOIS de oldlab.css.
+   ========================================================================== */
+
+:root {
+  --bg: var(--ol-white);
+  --bg-alt: var(--ol-offwhite);
+  --bg-elev: var(--ol-white);
+  --bg-institutional: var(--ol-navy);
+  --text: var(--ol-navy);
+  --text-muted: rgba(23, 59, 99, 0.78);
+  --text-subtle: rgba(23, 59, 99, 0.55);
+  --border: rgba(23, 59, 99, 0.14);
+  --border-strong: rgba(23, 59, 99, 0.28);
+  --focus: var(--ol-navy);
+  --shadow-float: 0 8px 24px rgba(23, 59, 99, 0.14);
+}
+
+/* Header claro com blur no scroll (spec v2) */
+.site-header.is-scrolled {
+  background: rgba(255, 255, 255, 0.92);
+  border-bottom-color: var(--border);
+}
+
+/* Pattern LL cinza decorativo, sutil sobre claro */
+.ll-pattern { opacity: 0.05; }
+.ll-pattern--corner { opacity: 0.08; }
+
+/* Logos de clientes: silhueta escura sobre claro */
+.logo-strip img { filter: brightness(0); opacity: 0.5; }
+.logo-strip img:hover { opacity: 0.8; }
+.logo-marquee img { filter: brightness(0); opacity: 0.5; }
+
+/* ---- Formulário ---- */
+.form-card { box-shadow: var(--shadow-float); }
+.field label { color: var(--text-muted); }
+.field input, .field select {
+  background: var(--ol-white);
+  border-color: var(--border-strong);
+}
+.field input::placeholder { color: var(--text-subtle); }
+.field select:invalid { color: var(--text-subtle); }
+.field input:hover, .field select:hover { border-color: rgba(23, 59, 99, 0.45); }
+.field input:focus, .field select:focus { border-color: var(--ol-navy); }
+/* vermelho sobre branco é válido para texto no v2 (6.6:1) */
+.field .error-msg,
+[data-form-error] { color: var(--ol-red) !important; }
+
+/* ---- Bloco institucional (case-metric) mantém texto claro sobre azul ---- */
+.case-metric { color: rgba(255, 255, 255, 0.75); }
+.case-metric .metric__value { color: var(--ol-white); }
+.case-metric .metric__label,
+.case-metric .small { color: rgba(255, 255, 255, 0.75); }
+
+/* ---- CTA final institucional (azul profundo, texto claro) ---- */
+.final-cta .h2 { color: var(--ol-white); }
+.final-cta .lead { color: rgba(255, 255, 255, 0.8); }
+.final-cta .eyebrow { color: var(--ol-white); }
+
+/* Botão secundário legível no claro */
+.btn--secondary { border-color: var(--border-strong); }
+.btn--secondary:hover { border-color: var(--ol-red); color: var(--ol-navy); }
+
+/* FAQ: hover branco é herança do tema escuro: no claro vira vermelho */
+.faq-item__q:hover { color: var(--ol-red); }

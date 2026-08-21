@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marketing para loja de scooter e moto elétrica | OLD LAB</title>
+  <meta name="description" content="Assessoria de performance especializada em mobilidade elétrica. Mais de 90 empresas do setor geram leads qualificados com a OLD LAB. Receba o plano da sua loja.">
+  <link rel="icon" type="image/svg+xml" href="../assets/logos/oldlab-icone-vermelho.svg">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Receba um plano para vender +50 elétricos todo mês | OLD LAB">
+  <meta property="og:description" content="Mais de 90 empresas do setor elétrico confiam na OLD LAB para gerar leads qualificados. Receba o plano da sua operação.">
+  <meta property="og:image" content="../assets/og/og-oldlab.png">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Fontes: Bebas Neue (display) + Nunito Sans (substituto web homologado da Avenir) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/oldlab.css?v=5">
+  <link rel="stylesheet" href="../assets/css/theme-navy.css?v=2">
+  <link rel="stylesheet" href="../assets/css/cards-premium.css?v=3">
+  <style>
+    /* ---- Específico da LP1 · página prioridade (referência de design) ---- */
+    [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
+
+    /* Logo de uma linha (vetor extraído do PDF fechado) */
+    .site-header__logo img { height: 46px; }
+    .site-footer__logo img { height: 44px; }
+
+    /* Hero */
+    .hero {
+      padding-top: calc(var(--header-h) + var(--sp-7));
+      padding-bottom: var(--sp-8);
+      position: relative;
+      overflow: hidden;
+    }
+    /* Desktop: primeira dobra ocupa a tela inteira, conteúdo centralizado */
+    @media (min-width: 1024px) {
+      .hero {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+        padding-top: calc(var(--header-h) + var(--sp-5));
+        padding-bottom: var(--sp-6);
+      }
+      .hero > .container { width: 100%; }
+    }
+    .hero .display { font-size: clamp(2.875rem, 4vw, 3.5rem); }
+    .hero .lead { font-size: 1.125rem; }
+    .hero__grid { display: grid; gap: var(--sp-7); align-items: start; }
+    @media (min-width: 1024px) {
+      .hero__grid { grid-template-columns: 7fr 5fr; gap: var(--sp-8); }
+    }
+    .hero__copy { display: grid; gap: var(--sp-5); }
+    .hero__bullets { list-style: none; display: grid; gap: var(--sp-4); margin-top: var(--sp-2); }
+    .hero__bullets li { display: flex; gap: var(--sp-3); align-items: baseline; color: var(--text-muted); max-width: 46ch; }
+    .hero__bullets li::before {
+      content: ""; flex: none; width: 10px; height: 10px; background: var(--ol-red); transform: translateY(-1px);
+    }
+    .hero__proof { margin-top: var(--sp-6); display: grid; gap: var(--sp-3); }
+    .hero__proof .small strong { color: var(--text); }
+
+    /* Marquee de clientes no hero: extremidades com fade a 45% e leve blur */
+    .hero-marquee {
+      position: relative;
+      overflow: hidden;
+      max-width: 640px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    }
+    .hero-marquee::before, .hero-marquee::after {
+      content: ""; position: absolute; top: 0; bottom: 0; width: 64px;
+      z-index: 1; pointer-events: none;
+      -webkit-backdrop-filter: blur(3px);
+      backdrop-filter: blur(3px);
+    }
+    .hero-marquee::before {
+      left: 0;
+      -webkit-mask-image: linear-gradient(90deg, #000, transparent);
+      mask-image: linear-gradient(90deg, #000, transparent);
+    }
+    .hero-marquee::after {
+      right: 0;
+      -webkit-mask-image: linear-gradient(270deg, #000, transparent);
+      mask-image: linear-gradient(270deg, #000, transparent);
+    }
+    .hero-marquee__track { display: flex; width: max-content; animation: ol-marquee 22s linear infinite; }
+    .hero-marquee:hover .hero-marquee__track { animation-play-state: paused; }
+    .hero-marquee__group { display: flex; align-items: center; flex: none; gap: var(--sp-7); padding-right: var(--sp-7); }
+    .hero-marquee img { height: 24px; width: auto; filter: brightness(0) invert(1); opacity: 0.55; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero-marquee__track { animation: none; width: auto; flex-wrap: wrap; }
+      .hero-marquee__group[aria-hidden="true"] { display: none; }
+    }
+
+    /* Cards do método em glassmorphism: painel translúcido com blur do fundo,
+       brilho interno e a borda acendendo em LUZ BRANCA seguindo o cursor.
+       O transform do hover sai do CSS (GSAP assume a elevação). */
+    .step.card, .case-cta { transition: filter var(--dur-base) var(--ease-lab); }
+    .step.card:hover, .case-cta:hover { transform: none; }
+    /* blur do FUNDO no próprio card: o chanfro recorta a área desfocada */
+    body.cards-dark .step.card,
+    body.cards-dark .case-cta {
+      -webkit-backdrop-filter: blur(14px) saturate(1.15);
+      backdrop-filter: blur(14px) saturate(1.15);
+    }
+    /* painel: tinta translúcida + grain de textura + brilho + marca d'água escura */
+    body.cards-dark .step.card::before,
+    body.cards-dark .case-cta::before {
+      background-color: rgba(23, 59, 99, 0.22);
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E"),
+        linear-gradient(150deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(255, 255, 255, 0.05) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1238 1238'%3E%3Cpath fill='%230C2340' fill-opacity='0.55' d='M245.91,465.98v319.11c0,146.87,119.06,265.92,265.92,265.92h225.46c5.84,0,10.58-4.73,10.58-10.58v-139.93c0-5.84-4.73-10.58-10.58-10.58h-349.43c-16.44,0-24.68-19.88-13.05-31.5h0c36.79-36.79,57.46-86.69,57.46-138.72v-253.73c0-5.84-4.73-10.58-10.58-10.58h-165.21c-5.84,0-10.58,4.73-10.58,10.58Z'/%3E%3Cpath fill='%230C2340' fill-opacity='0.55' d='M519.77,197.74v319.11c0,146.87,119.06,265.92,265.92,265.92h225.46c5.84,0,10.58-4.73,10.58-10.58v-139.93c0-5.84-4.73-10.58-10.58-10.58h-349.43c-16.44,0-24.68-19.88-13.05-31.5h0c36.79-36.79,57.46-86.69,57.46-138.72v-253.73c0-5.84-4.73-10.58-10.58-10.58h-165.21c-5.84,0-10.58,4.73-10.58,10.58Z'/%3E%3C/svg%3E");
+      background-repeat: repeat, no-repeat, no-repeat;
+      background-position: 0 0, 0 0, right -32px top -28px;
+      background-size: 180px 180px, 100% 100%, 140px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 32px rgba(255, 255, 255, 0.02);
+    }
+    /* luz do hover bem mais sutil: um brilho, não um farol */
+    body.cards-dark .step.card::after,
+    body.cards-dark .case-cta::after {
+      background-color: rgba(156, 171, 184, 0.28);
+      background-image: radial-gradient(
+        220px circle at var(--mx) var(--my),
+        rgba(255, 255, 255, 0.38) 0%, rgba(255, 255, 255, 0.12) 40%, transparent 70%
+      );
+    }
+
+    /* Fundo do bloco O que você recebe: arte LL com overlay e grain */
+    #metodo { overflow: hidden; }
+    .metodo__bg { position: absolute; inset: 0; pointer-events: none; }
+    .metodo__bg::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: url('../assets/img/v2_fundo.webp') center / cover no-repeat;
+      opacity: 0.45;
+      filter: brightness(0.7) saturate(0.9);
+    }
+    .metodo__bg::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      opacity: 0.25;
+      mix-blend-mode: soft-light;
+    }
+
+    /* Imagem de fundo do hero: escurecida, opacidade baixa, grain por cima */
+    .hero__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+    .hero__bg::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: url('../assets/img/fundo_01.webp') center / cover no-repeat;
+      opacity: 0.32;
+      filter: brightness(0.55) saturate(0.85);
+    }
+    .hero__bg::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      background-size: 220px 220px;
+      opacity: 0.3;
+      mix-blend-mode: soft-light;
+    }
+
+    /* Formulário compacto no desktop (etapa 2 tem 5 campos) */
+    @media (min-width: 1024px) {
+      .form-card { padding: var(--sp-6); }
+      .form-card .field { margin-bottom: var(--sp-3); gap: var(--sp-1); }
+      .form-card .field input, .form-card .field select { min-height: 46px; }
+      .form-card .trust-row { margin-top: var(--sp-4); }
+      .form-card .form-progress { margin-bottom: var(--sp-4); }
+      .form-card form > div:first-child { margin-bottom: var(--sp-4) !important; }
+    }
+    /* card branco sobre navy: textos auxiliares em tons escuros */
+    .form-trust { margin-top: var(--sp-4); text-align: center; }
+    .form-card .form-trust { color: var(--ol-gray-dark); }
+    .form-card .form-back { color: var(--ol-gray-dark); }
+    .form-card .form-back:hover { color: var(--ol-ink); }
+
+    /* Cases: cards da esteira horizontal */
+    .case-card { width: min(78vw, 340px); }
+    .case-intro { width: min(84vw, 480px); display: grid; gap: var(--sp-5); align-content: center; }
+    .case-metric {
+      width: min(78vw, 360px);
+      display: grid; align-content: center; gap: var(--sp-4);
+      background: var(--ol-navy-deep);
+      border: 1px solid rgba(156, 171, 184, 0.35);
+      padding: var(--sp-7) var(--sp-6);
+      position: relative; overflow: hidden;
+    }
+    .case-cta {
+      width: min(78vw, 400px);
+      display: grid; align-content: center; justify-items: start; gap: var(--sp-5);
+      padding: var(--sp-7) var(--sp-6);
+    }
+    @media (min-width: 768px) { .case-card { width: 340px; } }
+
+    /* Método: passos */
+    .steps { display: grid; gap: var(--grid-gap); }
+    @media (min-width: 768px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1200px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+    .step { display: grid; gap: var(--sp-4); align-content: start; }
+
+    /* Mobile: hero compacto para o marquee entrar na primeira tela */
+    @media (max-width: 767px) {
+      .hero { padding-top: calc(var(--header-h) + var(--sp-5)); }
+      .hero .display { font-size: 2.25rem; }
+      .hero .lead { font-size: 1rem; }
+      .hero__copy { gap: var(--sp-4); }
+      .hero__bullets { gap: var(--sp-3); margin-top: 0; }
+      .hero__bullets li { font-size: 0.9375rem; line-height: 1.45; }
+      .hero__proof { margin-top: var(--sp-5); }
+    }
+
+    /* FAQ premium: intro fixa à esquerda + cards de vidro numerados */
+    .faq-layout { display: grid; gap: var(--sp-7); }
+    @media (min-width: 1024px) {
+      .faq-layout { grid-template-columns: 5fr 7fr; gap: var(--sp-8); align-items: start; }
+      .faq-intro { position: sticky; top: calc(var(--header-h) + var(--sp-6)); }
+    }
+    .faq-intro { display: grid; gap: var(--sp-4); justify-items: start; }
+    .faq-list { display: grid; gap: var(--sp-4); }
+    .faq-item {
+      position: relative;
+      isolation: isolate;
+      border: none;
+      background: transparent;
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      clip-path: polygon(
+        0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
+        100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer))
+      );
+    }
+    .faq-item:first-child { border-top: none; }
+    /* painel interno 1px menor: o vão é a borda, que acompanha o chanfro */
+    .faq-item::before {
+      content: "";
+      position: absolute; inset: 1px; z-index: -1;
+      background: rgba(15, 36, 63, 0.82);
+      clip-path: polygon(
+        0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
+        100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer))
+      );
+      transition: background var(--dur-micro) var(--ease-lab);
+    }
+    .faq-item::after {
+      content: "";
+      position: absolute; inset: 0; z-index: -2;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background var(--dur-micro) var(--ease-lab);
+    }
+    .faq-item:hover::before { background: rgba(18, 42, 72, 0.85); }
+    .faq-item:hover::after { background: rgba(255, 255, 255, 0.25); }
+    /* aberto: borda branca suave; barra vermelha ASSUME a aresta esquerda */
+    .faq-item.is-open::before {
+      background: rgba(18, 42, 72, 0.88);
+      inset: 1px 1px 1px 3px;
+    }
+    .faq-item.is-open::after {
+      background-color: rgba(255, 255, 255, 0.3);
+      background-image: linear-gradient(90deg, var(--ol-red) 0, var(--ol-red) 3px, transparent 3px);
+    }
+    .faq-item__q { padding: var(--sp-5); gap: var(--sp-4); align-items: center; }
+    .faq-item__num {
+      font-family: var(--font-display);
+      font-size: 1.25rem; line-height: 1;
+      letter-spacing: var(--tr-title);
+      color: var(--accent);
+      flex: none;
+    }
+    /* perguntas em Bebas: o FAQ vira um índice editorial, não uma lista de form */
+    .faq-item__text {
+      flex: 1;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 1.4rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+      transition: transform var(--dur-base) var(--ease-lab);
+    }
+    .faq-item:hover .faq-item__text { transform: translateX(6px); }
+
+    /* número fantasma gigante na coluna fixa, reage ao item ativo */
+    .faq-ghost {
+      display: block;
+      margin-top: var(--sp-7);
+      font-family: var(--font-display);
+      font-size: clamp(8rem, 14vw, 13rem);
+      line-height: 0.8;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.16);
+      user-select: none;
+      transition: -webkit-text-stroke-color var(--dur-base) var(--ease-lab);
+    }
+    .faq-ghost.is-hot { -webkit-text-stroke-color: rgba(223, 12, 63, 0.55); }
+    @media (max-width: 1023px) { .faq-ghost { display: none; } }
+    .faq-item__icon {
+      width: 36px; height: 36px; flex: none;
+      display: grid; place-items: center;
+      position: relative;
+      isolation: isolate;
+      border: none;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+    /* mesma técnica do card: camada de borda que acompanha o chanfro */
+    .faq-item__icon::before {
+      content: "";
+      position: absolute; inset: 1px; z-index: -1;
+      background: rgba(15, 36, 63, 0.92);
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+      transition: background var(--dur-micro) var(--ease-lab);
+    }
+    .faq-item__icon::after {
+      content: "";
+      position: absolute; inset: 0; z-index: -2;
+      background: rgba(255, 255, 255, 0.16);
+      transition: background var(--dur-micro) var(--ease-lab);
+    }
+    .faq-item.is-open .faq-item__icon::before { background: rgba(28, 54, 90, 0.95); }
+    .faq-item.is-open .faq-item__icon::after { background: rgba(255, 255, 255, 0.35); }
+    .faq-item__a > div { padding: 0 var(--sp-5) var(--sp-5) calc(var(--sp-5) + 40px); }
+
+    /* CTA final: fechamento com a arte da marca, vignette e prova */
+    .final-cta { background: var(--ol-navy-deep); overflow: hidden; }
+    .final-cta__bg { position: absolute; inset: 0; pointer-events: none; }
+    .final-cta__bg::before {
+      content: "";
+      position: absolute; inset: 0;
+      background: url('../assets/img/fundo_02.webp') center / cover no-repeat;
+      opacity: 0.38;
+      filter: brightness(0.6) saturate(0.9);
+    }
+    .final-cta__bg::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(90% 85% at 50% 45%, rgba(12, 35, 64, 0) 0%, rgba(12, 35, 64, 0.85) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+      background-size: 100% 100%, 220px 220px;
+    }
+    .final-cta .container { display: grid; gap: var(--sp-6); justify-items: center; text-align: center; position: relative; z-index: 1; }
+    .final-cta__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.25rem);
+      line-height: 0.95;
+      letter-spacing: var(--tr-display);
+      text-transform: uppercase;
+      color: var(--ol-white);
+      max-width: 22ch;
+    }
+    .final-cta__action { display: grid; gap: var(--sp-3); justify-items: center; }
+    .final-cta__action .small { color: rgba(255, 255, 255, 0.6); }
+    .final-cta__stats {
+      margin-top: var(--sp-5);
+      width: 100%;
+      display: grid; gap: var(--sp-6);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: var(--sp-6);
+    }
+    @media (min-width: 700px) { .final-cta__stats { grid-template-columns: repeat(3, 1fr); } }
+    .fstat { display: grid; gap: var(--sp-2); justify-items: center; }
+    .fstat__v { font-family: var(--font-display); font-size: clamp(2.25rem, 4vw, 3.25rem); line-height: 1; color: var(--ol-red); }
+    .fstat__l { font-size: var(--fs-small); color: rgba(255, 255, 255, 0.65); max-width: 24ch; }
+  </style>
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "OLD LAB",
+        "slogan": "Performance para empresas que constroem um Brasil elétrico.",
+        "description": "Assessoria de performance marketing especializada no mercado de mobilidade elétrica.",
+        "email": "contato@oldlab.com.br"
+      },
+      {
+        "@type": "Service",
+        "name": "Assessoria de performance marketing para mobilidade elétrica",
+        "provider": { "@type": "Organization", "name": "OLD LAB" },
+        "serviceType": "Marketing de performance",
+        "areaServed": "BR",
+        "audience": { "@type": "BusinessAudience", "name": "Lojas, franquias e distribuidores de mobilidade elétrica" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Já investi em tráfego e não funcionou. Por que seria diferente?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Na maioria dos casos o problema não está no anúncio, está no encaixe entre produto, praça e abordagem. Elétrico não é compra de impulso: o cliente compara autonomia, garantia e assistência técnica antes de decidir. A OLD LAB trabalha só com esse mercado e monta a operação em cima desse comportamento de compra." }
+          },
+          {
+            "@type": "Question",
+            "name": "Quanto custa?",
+            "acceptedAnswer": { "@type": "Answer", "text": "O investimento é definido depois do diagnóstico, porque depende do tamanho da praça, do mix e da meta de vendas. Você recebe o número antes de assumir qualquer compromisso." }
+          },
+          {
+            "@type": "Question",
+            "name": "Em quanto tempo vejo resultado?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Os primeiros leads chegam nos primeiros dias de campanha. Resultado de operação (custo por venda, venda por origem, previsibilidade) se lê quando já existe volume de dado para decidir onde colocar mais verba. Não trabalhamos com promessa de resultado imediato." }
+          },
+          {
+            "@type": "Question",
+            "name": "Vocês atendem a minha região?",
+            "acceptedAnswer": { "@type": "Answer", "text": "A OLD LAB atende operações em todo o Brasil e trabalha por praça: a campanha é montada para o raio de atendimento da sua loja, não para o país inteiro." }
+          },
+          {
+            "@type": "Question",
+            "name": "Preciso ter equipe comercial?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Precisa de pelo menos uma pessoa dedicada a responder o WhatsApp no mesmo dia. Lead de elétrico esfria rápido: quem responde em minutos vende, quem responde no dia seguinte disputa preço. Se o seu time ainda não estiver pronto, isso entra no plano antes de qualquer verba de mídia." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="cards-dark">
+
+  <!-- ============ HEADER (sem menu: página de captura tem objetivo único) ============ -->
+  <header class="site-header">
+    <div class="container">
+      <a class="site-header__logo" href="#" aria-label="OLD LAB, início">
+        <img src="../assets/logos/oldlab-linha-branco.svg" alt="OLD LAB" width="197" height="46">
+      </a>
+      <a class="btn btn--primary btn--sm" href="#plano">Quero receber o plano</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO + FORMULÁRIO EM 2 ETAPAS ============ -->
+    <section class="hero section" aria-label="Apresentação">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow" data-reveal data-reveal-group="hero">Assessoria de performance · Mobilidade elétrica</p>
+            <h1 class="display" data-mask>
+              Receba um plano para vender <span class="accent">+50 scooters e bikes elétricas</span> todo mês, com previsibilidade
+            </h1>
+            <p class="lead" data-reveal data-reveal-group="hero">
+              Mais de 90 empresas do setor elétrico confiam na OLD LAB para gerar leads
+              qualificados. Responda duas perguntas sobre a operação e receba um plano de
+              aquisição desenhado para a sua praça, o seu mix de produto e o seu time de vendas.
+            </p>
+            <ul class="hero__bullets" data-reveal data-reveal-group="hero">
+              <li>Diagnóstico da operação com quem analisa esse mercado todos os dias</li>
+              <li>Plano por escrito: canal, verba, oferta e meta de vendas do período</li>
+              <li>Feito por quem trabalha só com mobilidade elétrica</li>
+            </ul>
+            <div class="hero__proof" data-reveal data-reveal-group="hero">
+              <p class="small">Fabricantes, distribuidores e lojas entre as mais de 90 empresas do setor atendidas:</p>
+              <div class="hero-marquee">
+                <div class="hero-marquee__track">
+                <div class="hero-marquee__group">
+                  <img src="../assets/clientes/yadea_logo.svg" alt="Yadea" height="24">
+                  <img src="../assets/clientes/aima_logo.svg" alt="AIMA" height="24">
+                  <img src="../assets/clientes/motochefe_logo.svg" alt="MotoChefe" height="24">
+                  <img src="../assets/clientes/green_energy_logo.svg" alt="Green Energy" height="24">
+                  <img src="../assets/clientes/pense_logo.svg" alt="Pense" height="24">
+                  <img src="../assets/clientes/difatto_logo.svg" alt="Difatto" height="24">
+                </div>
+                <div class="hero-marquee__group" aria-hidden="true">
+                  <img src="../assets/clientes/yadea_logo.svg" alt="" height="24">
+                  <img src="../assets/clientes/aima_logo.svg" alt="" height="24">
+                  <img src="../assets/clientes/motochefe_logo.svg" alt="" height="24">
+                  <img src="../assets/clientes/green_energy_logo.svg" alt="" height="24">
+                  <img src="../assets/clientes/pense_logo.svg" alt="" height="24">
+                  <img src="../assets/clientes/difatto_logo.svg" alt="" height="24">
+                </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Formulário padrão (lp1-oferta): etapa 1 = operação, etapa 2 = dados -->
+          <div class="form-card ol-chamfer" id="plano">
+            <form data-lead-form novalidate>
+              <div style="display:grid; gap: var(--sp-2); margin-bottom: var(--sp-5);">
+                <h2 class="h3">Receba o plano da sua loja</h2>
+                <p class="small">Menos de um minuto. Suas respostas definem o plano.</p>
+              </div>
+
+              <div class="form-progress">
+                <span class="small" data-step-label aria-live="polite">Etapa 1 de 2 · Sua operação</span>
+                <div class="form-progress__bar" aria-hidden="true"><span data-step-bar style="width:50%;"></span></div>
+              </div>
+
+              <!-- ETAPA 1: filtro da operação -->
+              <fieldset class="form-step is-active" data-step="1">
+                <legend class="sr-only">Sua operação</legend>
+
+                <div class="field">
+                  <label for="f-trafego">Já investiu em tráfego pago para a sua loja?</label>
+                  <select id="f-trafego" name="investe_trafego" required aria-describedby="e-trafego">
+                    <option value="" disabled selected>Selecione</option>
+                    <option>Já contratei uma agência no passado</option>
+                    <option>Nunca fiz anúncios</option>
+                    <option>Já fiz anúncios por conta própria</option>
+                    <option>Estou com uma agência, porém insatisfeito</option>
+                  </select>
+                  <span class="error-msg" id="e-trafego">↳ Selecione uma opção para continuar.</span>
+                </div>
+
+                <div class="field">
+                  <label for="f-faturamento">Faturamento mensal da loja</label>
+                  <select id="f-faturamento" name="faturamento_mensal" required aria-describedby="e-faturamento">
+                    <option value="" disabled selected>Selecione</option>
+                    <option>Abaixo de R$ 150 mil</option>
+                    <option>De R$ 150 mil a R$ 300 mil</option>
+                    <option>De R$ 300 mil a R$ 500 mil</option>
+                    <option>De R$ 500 mil a R$ 1 milhão</option>
+                    <option>Acima de R$ 1 milhão</option>
+                  </select>
+                  <span class="error-msg" id="e-faturamento">↳ Selecione uma opção para continuar.</span>
+                </div>
+
+                <button class="btn btn--primary" type="button" data-step-next style="width:100%;">Continuar</button>
+              </fieldset>
+
+              <!-- ETAPA 2: dados de contato -->
+              <fieldset class="form-step" data-step="2">
+                <legend class="sr-only">Seus dados</legend>
+
+                <div class="field">
+                  <label for="f-nome">Nome completo</label>
+                  <input id="f-nome" name="nome" type="text" autocomplete="name" placeholder="Seu nome" required aria-describedby="e-nome">
+                  <span class="error-msg" id="e-nome">↳ Informe seu nome completo.</span>
+                </div>
+
+                <div class="field">
+                  <label for="f-email">E-mail corporativo</label>
+                  <input id="f-email" name="email" type="email" autocomplete="email" placeholder="voce@sualoja.com.br" required aria-describedby="e-email">
+                  <span class="error-msg" id="e-email">↳ Informe um e-mail válido.</span>
+                </div>
+
+                <div class="field">
+                  <label for="f-whatsapp">Telefone / WhatsApp (com DDD)</label>
+                  <input id="f-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="numeric" placeholder="(11) 90000-0000" required aria-describedby="e-whatsapp">
+                  <span class="error-msg" id="e-whatsapp">↳ Informe o WhatsApp com DDD.</span>
+                </div>
+
+                <div class="field">
+                  <label for="f-loja">Nome da loja</label>
+                  <input id="f-loja" name="nome_loja" type="text" autocomplete="organization" placeholder="Razão social ou nome de fachada" required aria-describedby="e-loja">
+                  <span class="error-msg" id="e-loja">↳ Informe o nome da loja.</span>
+                </div>
+
+                <div class="field">
+                  <label for="f-instagram">Instagram da loja</label>
+                  <input id="f-instagram" name="instagram" type="text" autocomplete="off" placeholder="@sualoja" required aria-describedby="e-instagram">
+                  <span class="error-msg" id="e-instagram">↳ Informe o @ da loja.</span>
+                </div>
+
+                <!-- honeypot anti-spam: humano não vê nem preenche -->
+                <div class="hp-field" aria-hidden="true">
+                  <label for="f-website">Website</label>
+                  <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
+                <p class="small" data-form-error style="display:none; margin-bottom: var(--sp-3);">
+                  Não foi possível enviar agora. Tente de novo ou fale direto com a gente pelo e-mail contato@oldlab.com.br.
+                </p>
+
+                <button class="btn btn--primary" type="submit" style="width:100%;">Quero receber o plano</button>
+                <button class="form-back" type="button" data-step-back>Voltar para a etapa 1</button>
+              </fieldset>
+
+              <p class="small form-trust">Sem custo e sem compromisso. Resposta de um especialista pelo WhatsApp.</p>
+            </form>
+
+            <div class="form-success" tabindex="-1" role="status">
+              <h3 class="h3" style="margin-bottom: var(--sp-4);">Seu diagnóstico <span class="accent">começou.</span></h3>
+              <p class="body-copy">
+                Um especialista da OLD LAB já está analisando os dados da sua loja. O contato vem
+                pelo WhatsApp com a agenda do diagnóstico e as primeiras perguntas sobre a sua praça.
+              </p>
+              <p class="small" style="margin-top: var(--sp-4);">Enquanto isso, veja os relatos de quem já opera com a OLD LAB logo abaixo.</p>
+            </div>
+
+            <!-- Caminho de desqualificação: cumpre o filtro do formulário -->
+            <template data-disqualified-panel>
+              <h3 class="h3" style="margin-bottom: var(--sp-4);">Ainda não é <span class="accent">a hora.</span></h3>
+              <p class="body-copy">
+                O plano da OLD LAB foi desenhado para operações que já vendem com consistência e
+                têm verba de mídia para sustentar teste. Abaixo de R$ 150 mil por mês, o que
+                resolve não é agência: é estruturar oferta, estoque e atendimento primeiro.
+              </p>
+              <p class="small" style="margin-top: var(--sp-4);">
+                Recebemos seu contato. Quando a sua loja chegar lá, a OLD LAB está pronta.
+              </p>
+            </template>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ============ CASES: ESTEIRA HORIZONTAL PINADA (SB-001) ============ -->
+    <section class="hscroll section" id="cases" aria-label="Relatos de operação" style="background: var(--bg-alt); padding-block: 0;">
+      <div class="hscroll__viewport">
+        <div class="hscroll__track">
+
+          <div class="hscroll__item case-intro">
+            <p class="eyebrow">Relatos de operação</p>
+            <h2 class="h2">O método, contado por quem <span class="accent">vive a operação</span></h2>
+            <p class="lead">Sem case montado em slide. Lojistas e distribuidores do setor falando, em vídeo, do que mudou na operação depois da OLD LAB. Novos relatos entram aqui a cada mês.</p>
+          </div>
+
+          <div class="hscroll__item case-card">
+            <figure class="video-card ol-chamfer">
+              <video preload="none" playsinline poster="../assets/videos/case-angelo-motochefe-poster.jpg">
+                <source src="../assets/videos/case-angelo-motochefe.mp4" type="video/mp4">
+              </video>
+              <button class="video-card__play" type="button" aria-label="Assistir: Angelo Barros, da MotoChefe Aracaju, em depoimento sobre a OLD LAB">
+                <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 22 26"><path d="M0 0v26l22-13z"/></svg></span>
+              </button>
+              <figcaption class="video-card__caption">
+                <strong>Angelo Barros</strong>
+                <span>MotoChefe · Aracaju/SE</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="hscroll__item case-card">
+            <figure class="video-card ol-chamfer">
+              <video preload="none" playsinline poster="../assets/videos/case-relato-02-poster.jpg">
+                <source src="../assets/videos/case-relato-02.mp4" type="video/mp4">
+              </video>
+              <button class="video-card__play" type="button" aria-label="Assistir: João Gabriel, da MotoChefe Distrito Federal, em depoimento sobre a OLD LAB">
+                <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 22 26"><path d="M0 0v26l22-13z"/></svg></span>
+              </button>
+              <figcaption class="video-card__caption">
+                <strong>João Gabriel</strong>
+                <span>MotoChefe · Distrito Federal</span>
+              </figcaption>
+            </figure>
+          </div>
+          <div class="hscroll__item case-card">
+            <figure class="video-card ol-chamfer">
+              <video preload="none" playsinline poster="../assets/videos/case-relato-03-poster.jpg">
+                <source src="../assets/videos/case-relato-03.mp4" type="video/mp4">
+              </video>
+              <button class="video-card__play" type="button" aria-label="Assistir: Alex, supervisor MotoChefe em Contagem, Teófilo Otoni, Ipatinga e Montes Claros, em depoimento sobre a OLD LAB">
+                <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 22 26"><path d="M0 0v26l22-13z"/></svg></span>
+              </button>
+              <figcaption class="video-card__caption">
+                <strong>Alex</strong>
+                <span>Supervisor MotoChefe · Contagem, Teófilo Otoni, Ipatinga e Montes Claros</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="hscroll__item case-card">
+            <figure class="video-card ol-chamfer">
+              <video preload="none" playsinline poster="../assets/videos/case-relato-04-poster.jpg">
+                <source src="../assets/videos/case-relato-04.mp4" type="video/mp4">
+              </video>
+              <button class="video-card__play" type="button" aria-label="Assistir: Gilson Vilela, da MotoChefe Marabá, em depoimento sobre a OLD LAB">
+                <span class="play-btn" aria-hidden="true"><svg viewBox="0 0 22 26"><path d="M0 0v26l22-13z"/></svg></span>
+              </button>
+              <figcaption class="video-card__caption">
+                <strong>Gilson Vilela</strong>
+                <span>MotoChefe · Marabá</span>
+              </figcaption>
+            </figure>
+          </div>
+
+
+          <!--
+            NOVOS DEPOIMENTOS: duplique um bloco .hscroll__item.case-card acima,
+            troque o mp4/poster em ../assets/videos/ e ajuste nome e cidade na legenda.
+            A esteira horizontal se adapta sozinha à quantidade de cards.
+          -->
+
+          <div class="hscroll__item case-metric ol-chamfer">
+            <div class="metric">
+              <span class="metric__value"><span class="accent" data-count="90" data-prefix="+">+90</span></span>
+              <span class="metric__label">empresas do setor elétrico atendidas pela OLD LAB</span>
+            </div>
+            <p class="small">Lojas, franquias e distribuidores, do diagnóstico à operação diária de mídia.</p>
+          </div>
+
+          <div class="hscroll__item case-cta">
+            <h3 class="h3">Sua loja pode ser o <span class="accent">próximo relato</span></h3>
+            <p class="body-copy">Comece pelo plano: a leitura da sua operação e o caminho de vendas dos próximos meses.</p>
+            <a class="btn btn--primary" href="#plano">Quero receber o plano</a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ O QUE VOCÊ RECEBE ============ -->
+    <section class="section" id="metodo" aria-label="Como funciona">
+      <div class="metodo__bg" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow" data-reveal>O que você recebe</p>
+          <h2 class="h2" data-mask>Do diagnóstico ao plano em quatro passos</h2>
+          <p class="lead" data-reveal>O diagnóstico não é uma reunião de vendas. É a leitura da sua operação com quem analisa esse mercado todos os dias.</p>
+        </div>
+        <div class="steps">
+          <div class="step card" data-reveal data-reveal-group="steps">
+            <span class="card__num">01</span>
+            <h3 class="h3">Diagnóstico</h3>
+            <p class="body-copy">Uma conversa direta sobre a sua operação: praça, mix de produto, ticket, giro de estoque e o caminho que o lead faz até o vendedor hoje.</p>
+          </div>
+          <div class="step card" data-reveal data-reveal-group="steps">
+            <span class="card__num">02</span>
+            <h3 class="h3">Análise</h3>
+            <p class="body-copy">Seus números entram no comparativo com o histórico de mais de 90 operações do setor. O que já funcionou em lojas parecidas com a sua entra na conta.</p>
+          </div>
+          <div class="step card" data-reveal data-reveal-group="steps">
+            <span class="card__num">03</span>
+            <h3 class="h3">Plano</h3>
+            <p class="body-copy">Você recebe o plano por escrito: canal, verba, oferta, roteiro de abordagem e a meta de vendas do período.</p>
+          </div>
+          <div class="step card" data-reveal data-reveal-group="steps">
+            <span class="card__num">04</span>
+            <h3 class="h3">Execução</h3>
+            <p class="body-copy">Se fizer sentido para os dois lados, a OLD LAB executa a operação e acompanha os números com você toda semana.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq" aria-label="Perguntas diretas" style="background: #05182D;">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <p class="eyebrow" data-reveal>Perguntas diretas</p>
+            <h2 class="h2" data-mask>O que todo lojista pergunta antes</h2>
+            <p class="lead" data-reveal>Sem rodeio: as respostas que definem se isso vale a sua atenção.</p>
+            <a class="btn btn--secondary" href="#plano" data-reveal>Quero receber o plano</a>
+            <span class="faq-ghost" aria-hidden="true" data-faq-ghost>01</span>
+          </div>
+          <div class="faq-list">
+          <div class="faq-item" data-reveal data-reveal-group="faq">
+            <button class="faq-item__q" aria-expanded="false">
+              <span class="faq-item__num" aria-hidden="true">01</span>
+              <span class="faq-item__text">Já investi em tráfego e não funcionou. Por que seria diferente?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__a"><div>
+              Na maioria dos casos o problema não está no anúncio, está no encaixe entre produto,
+              praça e abordagem. Elétrico não é compra de impulso: o cliente compara autonomia,
+              garantia e assistência técnica antes de decidir. A OLD LAB trabalha só com esse
+              mercado e monta a operação em cima desse comportamento de compra.
+            </div></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-group="faq">
+            <button class="faq-item__q" aria-expanded="false">
+              <span class="faq-item__num" aria-hidden="true">02</span>
+              <span class="faq-item__text">Quanto custa?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__a"><div>
+              O investimento é definido depois do diagnóstico, porque depende do tamanho da praça,
+              do mix e da meta de vendas. Você recebe o número antes de assumir qualquer compromisso.
+            </div></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-group="faq">
+            <button class="faq-item__q" aria-expanded="false">
+              <span class="faq-item__num" aria-hidden="true">03</span>
+              <span class="faq-item__text">Em quanto tempo vejo resultado?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__a"><div>
+              Os primeiros leads chegam nos primeiros dias de campanha. Resultado de operação
+              (custo por venda, venda por origem, previsibilidade) se lê quando já existe volume
+              de dado para decidir onde colocar mais verba. Não trabalhamos com promessa de
+              resultado imediato.
+            </div></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-group="faq">
+            <button class="faq-item__q" aria-expanded="false">
+              <span class="faq-item__num" aria-hidden="true">04</span>
+              <span class="faq-item__text">Vocês atendem a minha região?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__a"><div>
+              A OLD LAB atende operações em todo o Brasil e trabalha por praça: a campanha é
+              montada para o raio de atendimento da sua loja, não para o país inteiro.
+            </div></div>
+          </div>
+          <div class="faq-item" data-reveal data-reveal-group="faq">
+            <button class="faq-item__q" aria-expanded="false">
+              <span class="faq-item__num" aria-hidden="true">05</span>
+              <span class="faq-item__text">Preciso ter equipe comercial?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__a"><div>
+              Precisa de pelo menos uma pessoa dedicada a responder o WhatsApp no mesmo dia.
+              Lead de elétrico esfria rápido: quem responde em minutos vende, quem responde no
+              dia seguinte disputa preço. Se o seu time ainda não estiver pronto, isso entra no
+              plano antes de qualquer verba de mídia.
+            </div></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="section final-cta" aria-label="Chamada final">
+      <div class="final-cta__bg" aria-hidden="true"></div>
+      <div class="container">
+        <p class="eyebrow eyebrow--plain" data-reveal style="justify-content: center; color: var(--ol-white);">Energia que move negócios</p>
+        <h2 class="final-cta__title" data-mask>Performance para empresas que constroem um <span class="accent">Brasil elétrico.</span></h2>
+        <p class="lead" data-reveal style="text-align: center; color: rgba(255,255,255,0.8);">Mais de 90 empresas do setor já trabalham com método. Receba o plano de vendas da sua operação.</p>
+        <div class="final-cta__action" data-reveal>
+          <a class="btn btn--primary" href="#plano">Quero receber o plano</a>
+          <p class="small">Sem custo e sem compromisso. Resposta de um especialista pelo WhatsApp.</p>
+        </div>
+        <div class="final-cta__stats" data-reveal>
+          <div class="fstat">
+            <span class="fstat__v" data-count="90" data-prefix="+">+90</span>
+            <span class="fstat__l">empresas do setor elétrico atendidas</span>
+          </div>
+          <div class="fstat">
+            <span class="fstat__v">100%</span>
+            <span class="fstat__l">focada em mobilidade elétrica</span>
+          </div>
+          <div class="fstat">
+            <span class="fstat__v">+50</span>
+            <span class="fstat__l">scooters/mês: a meta que o plano persegue</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="site-footer__logo" href="#" aria-label="OLD LAB">
+            <img src="../assets/logos/oldlab-linha-branco.svg" alt="OLD LAB" width="188" height="44">
+          </a>
+          <p class="small" style="margin-top: var(--sp-4); color: rgba(255,255,255,0.6); max-width: 40ch;">
+            Energia que move negócios. Assessoria de performance para o mercado de mobilidade elétrica.
+          </p>
+        </div>
+        <div>
+          <h4>Nesta página</h4>
+          <ul>
+            <li><a href="#cases">Relatos de operação</a></li>
+            <li><a href="#metodo">O que você recebe</a></li>
+            <li><a href="#faq">Perguntas diretas</a></li>
+            <li><a href="#plano">Receber o plano</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <ul>
+            <li><a href="mailto:contato@oldlab.com.br">contato@oldlab.com.br</a></li>
+            <li><a href="https://www.instagram.com/" rel="noopener" target="_blank">Instagram</a></li>
+            <li><a href="https://www.linkedin.com/" rel="noopener" target="_blank">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">OLD LAB® · Assessoria de performance marketing para o mercado de mobilidade elétrica · © 2026</div>
+    </div>
+  </footer>
+
+  <!-- Config de envio do lead: PREENCHER ANTES DE PUBLICAR (ver README.md) -->
+  <script>
+    window.OLDLAB_CONFIG = {
+      formEndpoint: '',      /* URL do webhook/CRM que recebe o lead (POST JSON) */
+      whatsappNumber: '',    /* fallback: '55DDDNUMERO' envia o lead via WhatsApp */
+      redirectUrl: '',       /* opcional: página de obrigado */
+      source: 'lp'
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/oldlab.js?v=7" defer></script>
+  <script defer>
+    /* Etapas do formulário + caminho de desqualificação */
+    document.addEventListener('DOMContentLoaded', function () {
+      var form = document.querySelector('[data-lead-form]');
+      if (!form) return;
+      var steps = form.querySelectorAll('.form-step');
+      var label = form.querySelector('[data-step-label]');
+      var bar = form.querySelector('[data-step-bar]');
+
+      function goTo(n) {
+        steps.forEach(function (s) { s.classList.toggle('is-active', s.dataset.step === String(n)); });
+        label.textContent = n === 1 ? 'Etapa 1 de 2 · Sua operação' : 'Etapa 2 de 2 · Seus dados';
+        bar.style.width = n === 1 ? '50%' : '100%';
+        if (n === 2) form.querySelector('[name="nome"]').focus();
+      }
+
+      form.querySelector('[data-step-next]').addEventListener('click', function () {
+        var ok = true;
+        ['investe_trafego', 'faturamento_mensal'].forEach(function (name) {
+          var field = form.querySelector('[name="' + name + '"]');
+          var bad = !field.value;
+          field.closest('.field').classList.toggle('has-error', bad);
+          if (bad) ok = false;
+        });
+        if (!ok) return;
+        goTo(2);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: 'lead_step_1', lead_source: 'lp' });
+      });
+      form.querySelector('[data-step-back]').addEventListener('click', function () { goTo(1); });
+
+      /* Número fantasma do FAQ acompanha o item ativo */
+      var ghost = document.querySelector('[data-faq-ghost]');
+      if (ghost) {
+        var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+        var setGhost = function (n, hot) {
+          ghost.textContent = '0' + n;
+          ghost.classList.toggle('is-hot', !!hot);
+          if (window.gsap) {
+            window.gsap.fromTo(ghost, { y: 14, opacity: 0.4 }, { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out', overwrite: true });
+          }
+        };
+        faqItems.forEach(function (item, i) {
+          item.addEventListener('mouseenter', function () { setGhost(i + 1, item.classList.contains('is-open')); });
+          item.querySelector('.faq-item__q').addEventListener('click', function () {
+            /* lê o estado depois do toggle do acordeão, independente da ordem dos listeners */
+            setTimeout(function () { setGhost(i + 1, item.classList.contains('is-open')); }, 0);
+          });
+        });
+      }
+
+      /* Elevação dos cards via GSAP (mais orgânica que transition CSS) */
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (window.gsap && !reduceMotion && window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.step.card, .case-cta').forEach(function (card) {
+          card.addEventListener('mouseenter', function () {
+            window.gsap.to(card, { y: -12, scale: 1.035, duration: 0.35, ease: 'power2.out' });
+          });
+          card.addEventListener('mouseleave', function () {
+            window.gsap.to(card, { y: 0, scale: 1, duration: 0.55, ease: 'power3.out' });
+          });
+        });
+      }
+
+      /* Desqualificação honesta: abaixo de R$ 150 mil, o painel de sucesso muda.
+         O lead é enviado do mesmo jeito (lista separada no CRM pela faixa). */
+      var successPanel = document.querySelector('.form-success');
+      var disqTpl = document.querySelector('[data-disqualified-panel]');
+      form.addEventListener('submit', function () {
+        var fat = form.querySelector('[name="faturamento_mensal"]').value;
+        if (fat === 'Abaixo de R$ 150 mil' && disqTpl && successPanel) {
+          successPanel.innerHTML = '';
+          successPanel.appendChild(disqTpl.content.cloneNode(true));
+        }
+      });
+    });
+  </script>
+</body>
+</html>

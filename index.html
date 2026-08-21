@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>OLD LAB · Aprovação de páginas</title>
+  <link rel="icon" href="assets/logos/oldlab-icone-vermelho.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-deep: #0C2340;
+      --navy: #173B63;
+      --red: #DF0C3F;
+      --offwhite: #EFEFEF;
+      --gray: #9CABB8;
+      --border: rgba(156, 171, 184, 0.3);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: var(--navy-deep);
+      color: var(--offwhite);
+      font-family: 'Nunito Sans', system-ui, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 20px;
+    }
+    .wrap { width: 100%; max-width: 680px; }
+    .logo { height: 44px; display: block; margin-bottom: 40px; }
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.4rem);
+      letter-spacing: 0.02em;
+      line-height: 1;
+      margin-bottom: 12px;
+    }
+    h1 em { font-style: normal; color: var(--red); }
+    .sub { color: var(--gray); font-size: 1.05rem; margin-bottom: 40px; max-width: 48ch; }
+    .cards { display: grid; gap: 14px; }
+    a.card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px;
+      background: var(--navy);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--offwhite);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    a.card:hover { border-color: var(--red); transform: translateX(4px); }
+    .card b {
+      font-family: 'Bebas Neue', sans-serif;
+      font-weight: 400;
+      font-size: 1.5rem;
+      letter-spacing: 0.03em;
+      display: block;
+    }
+    .card span { color: var(--gray); font-size: 0.92rem; }
+    .card .arrow { color: var(--red); font-size: 1.4rem; flex-shrink: 0; }
+    .foot { margin-top: 40px; color: var(--gray); font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <img class="logo" src="assets/logos/oldlab-horizontal-branco-icone-vermelho.svg" alt="OLD LAB">
+    <h1>Páginas para <em>aprovação</em></h1>
+    <p class="sub">Ambiente de revisão. Navegue pelas páginas abaixo e envie seus comentários e ajustes.</p>
+    <nav class="cards">
+      <a class="card" href="home/">
+        <div><b>Home</b><span>Página institucional principal</span></div>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="card" href="lp/">
+        <div><b>Landing Page</b><span>Página de captação (método e cases)</span></div>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="card" href="lp-oferta/">
+        <div><b>Landing Page · Oferta</b><span>Página de captação com oferta</span></div>
+        <span class="arrow">&rarr;</span>
+      </a>
+      <a class="card" href="formulario/">
+        <div><b>Formulário</b><span>Formulário de contato / diagnóstico</span></div>
+        <span class="arrow">&rarr;</span>
+      </a>
+    </nav>
+    <p class="foot">OLD LAB · ambiente de pré-produção. Conteúdo sujeito a ajustes antes da publicação oficial.</p>
+  </main>
+</body>
+</html>

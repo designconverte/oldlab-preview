@@ -1,0 +1,94 @@
+/* ==========================================================================
+   OLD LAB: Cards premium (padrão definido na lp1-oferta)
+   Chanfro da marca, marca d'água LL, borda-gradiente que acende seguindo o
+   mouse (via initCardGlow do oldlab.js), elevação real no hover.
+   Carregar DEPOIS do tema. Em páginas de fundo escuro, adicionar
+   class="cards-dark" no <body>.
+   ========================================================================== */
+
+.step.card, .pain.card, .method-card.card, .case-cta {
+  --mx: -400px;
+  --my: -400px;
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+  border: none;
+  clip-path: polygon(
+    0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
+    100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer))
+  );
+  transition: transform var(--dur-base) var(--ease-lab),
+              filter var(--dur-base) var(--ease-lab);
+}
+
+/* painel interno 1px menor; o vão que sobra é a borda */
+.step.card::before, .pain.card::before, .method-card.card::before, .case-cta::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--bg-elev);
+  clip-path: polygon(
+    0 0, calc(100% - var(--chamfer)) 0, 100% var(--chamfer),
+    100% 100%, var(--chamfer) 100%, 0 calc(100% - var(--chamfer))
+  );
+}
+
+/* marca d'água LL no canto dos passos (tema claro: navy-tint) */
+.step.card::before, .pain.card::before, .method-card.card::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1238 1238'%3E%3Cpath fill='%23E7EDF4' d='M245.91,465.98v319.11c0,146.87,119.06,265.92,265.92,265.92h225.46c5.84,0,10.58-4.73,10.58-10.58v-139.93c0-5.84-4.73-10.58-10.58-10.58h-349.43c-16.44,0-24.68-19.88-13.05-31.5h0c36.79-36.79,57.46-86.69,57.46-138.72v-253.73c0-5.84-4.73-10.58-10.58-10.58h-165.21c-5.84,0-10.58,4.73-10.58,10.58Z'/%3E%3Cpath fill='%23E7EDF4' d='M519.77,197.74v319.11c0,146.87,119.06,265.92,265.92,265.92h225.46c5.84,0,10.58-4.73,10.58-10.58v-139.93c0-5.84-4.73-10.58-10.58-10.58h-349.43c-16.44,0-24.68-19.88-13.05-31.5h0c36.79-36.79,57.46-86.69,57.46-138.72v-253.73c0-5.84-4.73-10.58-10.58-10.58h-165.21c-5.84,0-10.58,4.73-10.58,10.58Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right -32px top -28px;
+  background-size: 140px;
+}
+
+/* camada de borda: cor base + facho vermelho e azul que acompanha o cursor */
+.step.card::after, .pain.card::after, .method-card.card::after, .case-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background-color: rgba(23, 59, 99, 0.22);
+  background-image: radial-gradient(
+    240px circle at var(--mx) var(--my),
+    var(--ol-red) 0%, var(--ol-navy-mid) 38%, transparent 72%
+  );
+}
+
+/* elevação em Z: o card cresce em direção ao leitor além de subir */
+.step.card:hover, .pain.card:hover, .method-card.card:hover, .case-cta:hover {
+  transform: translateY(-6px) scale(1.035);
+  filter: drop-shadow(0 24px 26px rgba(23, 59, 99, 0.2));
+}
+@media (prefers-reduced-motion: reduce) {
+  .step.card:hover, .pain.card:hover, .method-card.card:hover, .case-cta:hover { transform: none; }
+}
+
+/* número dos passos: maior, com régua vermelha */
+.step .card__num, .pain .card__num, .method-card .card__num { font-size: 2.25rem; }
+.step .card__num::after, .pain .card__num::after, .method-card .card__num::after {
+  content: ""; display: block;
+  width: 32px; height: 3px;
+  background: var(--ol-red);
+  margin-top: var(--sp-2);
+}
+
+/* ritmo editorial: cards pares descem meio passo */
+@media (min-width: 1200px) {
+  .steps .step:nth-child(even) { margin-top: var(--sp-6); }
+}
+
+/* ---- Variante para fundo escuro (body.cards-dark) ---- */
+body.cards-dark .step.card::before,
+body.cards-dark .pain.card::before,
+body.cards-dark .method-card.card::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1238 1238'%3E%3Cpath fill='%23235690' d='M245.91,465.98v319.11c0,146.87,119.06,265.92,265.92,265.92h225.46c5.84,0,10.58-4.73,10.58-10.58v-139.93c0-5.84-4.73-10.58-10.58-10.58h-349.43c-16.44,0-24.68-19.88-13.05-31.5h0c36.79-36.79,57.46-86.69,57.46-138.72v-253.73c0-5.84-4.73-10.58-10.58-10.58h-165.21c-5.84,0-10.58,4.73-10.58,10.58Z'/%3E%3Cpath fill='%23235690' d='M519.77,197.74v319.11c0,146.87,119.06,265.92,265.92,265.92h225.46c5.84,0,10.58-4.73,10.58-10.58v-139.93c0-5.84-4.73-10.58-10.58-10.58h-349.43c-16.44,0-24.68-19.88-13.05-31.5h0c36.79-36.79,57.46-86.69,57.46-138.72v-253.73c0-5.84-4.73-10.58-10.58-10.58h-165.21c-5.84,0-10.58,4.73-10.58,10.58Z'/%3E%3C/svg%3E");
+}
+body.cards-dark .step.card::after, body.cards-dark .pain.card::after, body.cards-dark .method-card.card::after,
+body.cards-dark .case-cta::after {
+  background-color: rgba(156, 171, 184, 0.32);
+}
+body.cards-dark .step.card:hover, body.cards-dark .pain.card:hover, body.cards-dark .method-card.card:hover,
+body.cards-dark .case-cta:hover {
+  filter: drop-shadow(0 22px 24px rgba(2, 10, 22, 0.5));
+}
