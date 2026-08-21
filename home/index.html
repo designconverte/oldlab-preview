@@ -140,14 +140,22 @@
     .hero__actions { display: flex; flex-wrap: wrap; gap: var(--sp-4); margin-top: var(--sp-6); }
     @media (max-width: 767px) {
       .hero__actions { flex-direction: column; }
-      .hero__actions .btn { width: 100%; max-width: 340px; }
+      .hero__actions .btn { width: 100%; max-width: 340px; font-size: 0.8125rem; letter-spacing: 0.08em; }
     }
     .hero__micro { font-size: 0.75rem; letter-spacing: 0.06em; color: rgba(239, 239, 239, 0.55); margin-top: var(--sp-4); }
 
     /* palco */
     .hero__stage { position: relative; }
     @media (min-width: 1024px) { .hero__stage { aspect-ratio: 1 / 1; min-height: 520px; } }
-    @media (max-width: 1023px) { .hero__stage { aspect-ratio: 4 / 3; margin-top: var(--sp-6); } }
+    /* Mobile: o palco é a própria caixa da foto (em fluxo), nada vaza sobre o texto
+       e a linha de corte fica exatamente na borda inferior do hero (padding 0) */
+    @media (max-width: 1023px) {
+      .hero__stage { margin-top: var(--sp-6); }
+      .hero { padding-bottom: 0; }
+      .hero__stage .chip-wrap:nth-child(2) { top: 40% !important; }
+      .hero__stage .chip-wrap:nth-child(3) { top: 48% !important; }
+      .hero__stage .chip-wrap:nth-child(4) { top: 59% !important; }
+    }
     .chip-wrap { position: absolute; width: clamp(88px, var(--w), 152px); }
     @media (max-width: 1023px) { .chip-wrap--desk { display: none; } }
 
@@ -287,14 +295,21 @@
 
     /* Gabriel: grande, centralizado NA FRENTE do LL (composição do Figma) */
     .hero__gab {
-      position: absolute; left: 10%; bottom: -24%; width: 96%; z-index: 4;
+      position: absolute; left: 10%; width: 96%; z-index: 4;
+      /* Base sempre colada na borda inferior do hero: em viewport alta (100svh centraliza
+         o palco e sobra espaco embaixo), o min() desce a imagem so o necessario.
+         Constante 330px calibrada por medicao (spaceBelowStage = 50svh - 336px). */
+      bottom: -24%;
+      bottom: min(-24%, calc(330px - 50svh));
       pointer-events: none;
     }
     .hero__gab img {
-      width: 100%; height: auto;
+      width: 100%; height: auto; display: block;
       filter: saturate(0.94) brightness(0.98) drop-shadow(0 24px 48px rgba(4, 12, 24, 0.6));
     }
-    @media (max-width: 1023px) { .hero__gab { left: 6%; width: 92%; bottom: -10%; } }
+    @media (max-width: 1023px) {
+      .hero__gab { position: relative; left: auto; bottom: auto; width: 92%; margin-left: 6%; }
+    }
 
     /* ============ TRATAMENTO 3 · ENTREGAS "Bancada" ============ */
     .deliv { position: relative; background: #041C37; padding-block: clamp(72px, 10vw, 128px); }
@@ -745,13 +760,10 @@
               <span class="chip" data-rot="-5"><img src="../assets/clientes/green_energy_logo.svg" alt="Green Energy" width="120" height="30" loading="eager"></span>
             </div>
             <div class="chip-wrap" style="left: 26%; top: 48%; --w: 18%; z-index: 5;" data-depth="0.60">
-              <span class="chip" data-rot="5"><img src="../assets/clientes/aima_logo.svg" alt="AIMA" width="120" height="30" loading="eager"></span>
+              <span class="chip" data-rot="5"><img src="../assets/clientes/motochefe_logo.svg" alt="MotoChefe" width="120" height="30" loading="eager"></span>
             </div>
             <div class="chip-wrap chip-wrap--desk" style="left: 56%; top: 82%; --w: 17%; z-index: 2;" data-depth="0.50">
               <span class="chip" data-rot="6"><img src="../assets/clientes/difatto_logo.svg" alt="Difatto" width="120" height="30" loading="eager"></span>
-            </div>
-            <div class="chip-wrap chip-wrap--desk" style="left: 38%; top: 0%; --w: 16%; z-index: 3;" data-depth="0.35">
-              <span class="chip" data-rot="7"><img src="../assets/clientes/motochefe_logo.svg" alt="MotoChefe" width="120" height="30" loading="eager"></span>
             </div>
             <div class="chip-wrap chip-wrap--desk" style="left: 74%; top: 60%; --w: 15%; z-index: 6;" data-depth="0.30">
               <span class="chip" data-rot="-9"><img src="../assets/clientes/pense_logo.svg" alt="Pense" width="120" height="30" loading="eager"></span>
