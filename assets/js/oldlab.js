@@ -289,14 +289,38 @@
       data.origem = cfg.source || document.title;
       data.pagina = window.location.href;
 
+      /* Rastreamento: anexa atribuicao (UTM/gclid/fbclid), identificadores da Meta
+         (fbp/fbc), tempos do funil e engajamento. O event_id vai junto para o Make
+         reusar na Conversions API e a Meta nao contar a conversao duas vezes.
+         Sem o motor carregado, o lead segue normalmente sem esses campos. */
+      if (window.OLDLAB_TRACK && typeof window.OLDLAB_TRACK.contexto === 'function') {
+        try {
+          var ctx = window.OLDLAB_TRACK.contexto();
+          for (var chave in ctx) {
+            if (ctx.hasOwnProperty(chave) && data[chave] === undefined) data[chave] = ctx[chave];
+          }
+        } catch (erro) {
+          console.warn('[OLD LAB] contexto de rastreamento indisponivel', erro);
+        }
+      }
+
       var btn = form.querySelector('[type="submit"]');
       var btnLabel = btn.textContent;
       btn.disabled = true;
       btn.textContent = 'Enviando…';
 
       function success() {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: 'generate_lead', lead_source: data.origem });
+        /* Lead so dispara apos o 200 do endpoint: envio que falhou nao vira conversao */
+        if (window.OLDLAB_TRACK && typeof window.OLDLAB_TRACK.lead === 'function') {
+          window.OLDLAB_TRACK.lead({
+            lead_source: data.origem,
+            faturamento: data.faturamento_mensal || '',
+            investe_trafego: data.investe_trafego || ''
+          });
+        } else {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: 'generate_lead', lead_source: data.origem });
+        }
         if (cfg.redirectUrl) { window.location.href = cfg.redirectUrl; return; }
         form.style.display = 'none';
         var ok = form.parentElement.querySelector('.form-success');

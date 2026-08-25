@@ -24,6 +24,11 @@
   <link rel="stylesheet" href="../assets/css/oldlab.css?v=5">
   <link rel="stylesheet" href="../assets/css/theme-navy.css?v=2">
   <link rel="stylesheet" href="../assets/css/cards-premium.css?v=3">
+  <!-- Rastreamento: config (IDs) antes do motor. O motor carrega Meta Pixel,
+       GA4 e Google Ads sozinho, so quando o ID existe. Ver docs/tracking.md -->
+  <script src="../assets/js/tracking-config.js?v=1"></script>
+  <script src="../assets/js/oldlab-tracking.js?v=1" defer></script>
+
   <style>
     /* ---- Específico da LP1 · página prioridade (referência de design) ---- */
     [id] { scroll-margin-top: calc(var(--header-h) + 16px); }
@@ -893,7 +898,7 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="../assets/js/oldlab.js?v=7" defer></script>
+  <script src="../assets/js/oldlab.js?v=8" defer></script>
   <script defer>
     /* Etapas do formulário + caminho de desqualificação */
     document.addEventListener('DOMContentLoaded', function () {
