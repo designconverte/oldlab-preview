@@ -421,9 +421,55 @@
     return ctx;
   }
 
-  function lead(extras) {
+  /* O que PODE virar parametro de evento no Pixel e no GA4. Allowlist, nao
+     blocklist: dado pessoal fica de fora por construcao, e identificadores
+     internos (fbp, ga_client_id, user_agent) tambem, porque so servem para o
+     nosso endpoint e sujariam o schema de custom_data da Meta. */
+  var PARAMS_PUBLICOS = ['faturamento_mensal', 'investe_trafego', 'lead_source'];
+
+  function ehParamPublico(chave) {
+    for (var i = 0; i < PARAMS_PUBLICOS.length; i++) {
+      if (PARAMS_PUBLICOS[i] === chave) { return true; }
+    }
+    return false;
+  }
+
+  /* Envia a conversao para o endpoint PHP do proprio dominio, que fala com a
+     Meta CAPI e com o GA4 Measurement Protocol usando os tokens do servidor.
+     keepalive mantem a requisicao viva se a pagina navegar logo depois. */
+  function enviarServidor(nomeEvento, dados) {
+    if (!cfg.endpointServidor || !ehProducao) {
+      log('server-side inativo', { endpoint: !!cfg.endpointServidor, producao: ehProducao });
+      return;
+    }
+    var carga = contexto();
+    carga.event_name = nomeEvento;
+    carga.pagina = w.location.pathname;
+    if (dados) {
+      for (var k in dados) {
+        if (dados.hasOwnProperty(k) && k !== 'website') { carga[k] = dados[k]; }
+      }
+    }
+    try {
+      w.fetch(cfg.endpointServidor, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(carga),
+        keepalive: true,
+        credentials: 'same-origin'
+      }).then(function (r) {
+        log('server-side', r.status);
+      })['catch'](function (e) {
+        /* falha aqui nunca pode afetar o visitante: o lead ja esta no CRM */
+        log('server-side falhou', e);
+      });
+    } catch (e) { log('fetch indisponivel', e); }
+  }
+
+  function lead(dados) {
     funil.marcarEnvio();
     var ctx = contexto();
+    /* parametros do evento client-side: sem nenhum dado pessoal */
     var params = {
       pagina: w.location.pathname,
       origem_ultima: ctx.origem_ultima,
@@ -432,10 +478,12 @@
       tempo_preenchimento_s: ctx.tempo_preenchimento_s,
       scroll_max_pct: ctx.scroll_max_pct
     };
-    if (extras) {
-      for (var k in extras) { if (extras.hasOwnProperty(k)) { params[k] = extras[k]; } }
+    if (dados) {
+      for (var k in dados) {
+        if (dados.hasOwnProperty(k) && ehParamPublico(k)) { params[k] = dados[k]; }
+      }
     }
-    /* Meta: Lead com o event_id que o Make vai reusar na API */
+    /* Meta: Lead do navegador com o event_id que o servidor vai reusar */
     evento('lead', params, { eventID: eventIdLead });
     /* GA4 usa o nome canônico de conversão */
     if (w.gtag && cfg.ga4Id) { w.gtag('event', 'generate_lead', limpar(params)); }
@@ -443,6 +491,8 @@
     if (w.gtag && cfg.googleAdsLeadLabel) {
       w.gtag('event', 'conversion', { send_to: cfg.googleAdsLeadLabel });
     }
+    /* camada server-side: nao bloqueavel, com IP real e dados hasheados no PHP */
+    enviarServidor('Lead', dados);
     return eventIdLead;
   }
 
@@ -453,6 +503,7 @@
     evento: evento,
     contexto: contexto,
     lead: lead,
+    enviarServidor: enviarServidor,
     eventId: function () { return eventIdLead; },
     versao: '1.0.0'
   };

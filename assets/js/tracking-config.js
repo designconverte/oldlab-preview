@@ -31,6 +31,12 @@ window.OLDLAB_TRACKING = {
   googleAdsId: '',
   googleAdsLeadLabel: '',
 
+  /* ---- Endpoint server-side (PHP no proprio dominio) ----
+     Recebe a conversao e reenvia para Meta CAPI e GA4 Measurement Protocol com
+     os tokens, que ficam em ~/private/oldlab-tracking.php, fora do public_html
+     e fora do git. Vazio = camada server-side desligada, e so o pixel funciona. */
+  endpointServidor: '/api/evento.php',
+
   /* ---- Onde o rastreamento e REAL ----
      Pixel, GA4 e Ads so carregam nestes dominios. Isso impede que o preview
      publico (GitHub Pages) e o servidor local poluam os relatorios do cliente

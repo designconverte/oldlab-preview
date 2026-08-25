@@ -312,11 +312,9 @@
       function success() {
         /* Lead so dispara apos o 200 do endpoint: envio que falhou nao vira conversao */
         if (window.OLDLAB_TRACK && typeof window.OLDLAB_TRACK.lead === 'function') {
-          window.OLDLAB_TRACK.lead({
-            lead_source: data.origem,
-            faturamento: data.faturamento_mensal || '',
-            investe_trafego: data.investe_trafego || ''
-          });
+          /* passa o payload completo: o motor filtra o que e dado pessoal e manda
+             so para o nosso endpoint PHP, nunca como parametro de pixel */
+          window.OLDLAB_TRACK.lead(data);
         } else {
           window.dataLayer = window.dataLayer || [];
           window.dataLayer.push({ event: 'generate_lead', lead_source: data.origem });
